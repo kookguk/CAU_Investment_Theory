@@ -1,0 +1,36 @@
+{
+  "execution_environment": "Google Colab",
+  "colab_url": "https://colab.research.google.com/drive/1Gqqf83BwufepejXtv9zGTm9sT7uguUr4",
+  "runtime_restarted_and_all_cells_run": true,
+  "executed_code_cells": 10,
+  "error_outputs": 0,
+  "embedded_figures": 2,
+  "panels_per_figure": 3,
+  "source_matches_local_notebook": true,
+  "checks": [
+    {
+      "period": "2000_2005",
+      "first": "2000-01-03",
+      "last": "2005-12-30",
+      "valuation_dates": 1508,
+      "daily_returns": 1507,
+      "cash_days": 501,
+      "entries": 8,
+      "exits": 7,
+      "raw_csv_sha256_matches": true,
+      "independent_cash_units_simulation_matches": true
+    },
+    {
+      "period": "2020_2025",
+      "first": "2020-01-02",
+      "last": "2025-12-31",
+      "valuation_dates": 1508,
+      "daily_returns": 1507,
+      "cash_days": 427,
+      "entries": 14,
+      "exits": 13,
+      "raw_csv_sha256_matches": true,
+      "independent_cash_units_simulation_matches": true
+    }
+  ]
+}

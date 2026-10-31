@@ -1,0 +1,18 @@
+[
+  {
+    "file": "Investment_Project2.ipynb",
+    "language": "English",
+    "calculation_ast_unchanged": true,
+    "numeric_outputs_and_figures_unchanged": true,
+    "summary_outputs": "English text regenerated from saved actual-data results",
+    "sha256": "8435e3e5c345111c5fcdff17a928c4667af4ccc03beb543fa06915a0d9ba04b3"
+  },
+  {
+    "file": "Investment_Project2_Executed.ipynb",
+    "language": "English",
+    "calculation_ast_unchanged": true,
+    "numeric_outputs_and_figures_unchanged": true,
+    "summary_outputs": "English text regenerated from saved actual-data results",
+    "sha256": "0199dfc4968b09fdd86ff50745f247ef8971a8631d716991ea14a94def42d5fe"
+  }
+]
