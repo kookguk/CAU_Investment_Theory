@@ -1,0 +1,6 @@
+series,first_date,last_date,daily_observations,months,minimum_observations_per_month
+DAX,1990-12-03,2013-12-30,5834,277,17
+FTSE 100,1990-12-03,2013-12-30,5827,277,18
+Nikkei 225,1990-12-03,2013-12-30,5676,277,18
+S&P 500,1990-12-03,2013-12-30,5815,277,15
+DTB3,1990-12-03,2013-12-30,5774,277,17
