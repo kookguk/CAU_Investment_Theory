@@ -1,0 +1,12 @@
+time_utc,event,detail
+2026-12-09 05:00:01.005016+00:00,connected,wss://ws-feed.exchange.coinbase.com
+2026-12-09 05:02:05.995386+00:00,connection_failure,Connection timed out
+2026-12-09 05:02:07.883806+00:00,connected,wss://ws-feed.exchange.coinbase.com
+2026-12-09 05:23:52.876086+00:00,connection_failure,Connection timed out
+2026-12-09 05:23:54.905763+00:00,connected,wss://ws-feed.exchange.coinbase.com
+2026-12-09 05:32:54.003019+00:00,connection_failure,Connection timed out
+2026-12-09 05:32:55.868916+00:00,connected,wss://ws-feed.exchange.coinbase.com
+2026-12-09 05:41:56.018395+00:00,connection_failure,Connection timed out
+2026-12-09 05:41:58.223565+00:00,connected,wss://ws-feed.exchange.coinbase.com
+2026-12-09 05:46:40.121235+00:00,connection_failure,Connection timed out
+2026-12-09 05:46:42.046544+00:00,connected,wss://ws-feed.exchange.coinbase.com

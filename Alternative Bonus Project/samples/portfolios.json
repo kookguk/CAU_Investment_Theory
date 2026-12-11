@@ -1,0 +1,14 @@
+[
+  {"title":"글로벌 분산 포트폴리오","cash":3000000,"fee_pct":0.05,"assets":[
+    {"name":"미국 주식","holding":15000000,"target":45},
+    {"name":"국내 주식","holding":6000000,"target":20},
+    {"name":"국고채","holding":2500000,"target":25},
+    {"name":"금","holding":1500000,"target":10}]},
+  {"title":"주식·채권 60/40","cash":1000000,"fee_pct":0,"assets":[
+    {"name":"주식","holding":7000000,"target":60},
+    {"name":"채권","holding":3000000,"target":40}]},
+  {"title":"신규 적립 시작","cash":2000000,"fee_pct":0.1,"assets":[
+    {"name":"주식 ETF","holding":0,"target":60},
+    {"name":"채권 ETF","holding":0,"target":30},
+    {"name":"금 ETF","holding":0,"target":10}]}
+]

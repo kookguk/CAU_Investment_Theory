@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143e35">
+  <title>Weightfolio · 포트폴리오 리밸런싱</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143e35'/%3E%3Cpath d='M7 22v-7m8 7V10m8 12V6' stroke='%23c7ee96' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="topinner">
+    <a class="brand" href="./" aria-label="Weightfolio 홈"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Weightfolio</a>
+    <span class="navlabel">리밸런싱 분석</span>
+    <button class="guide" id="openGuide" type="button"><span class="info-icon" aria-hidden="true">?</span> 계산 가이드</button>
+  </div></header>
+  <main>
+    <div class="pagehead"><div><h1>포트폴리오 리밸런싱</h1><p>추가 투자금을 배분하고, 매도 여부에 따른 자산 비중과 거래 비용을 비교하세요.</p></div></div>
+    <div class="layout">
+      <form class="panel editor" id="editor">
+        <h2><span class="section-icon" aria-hidden="true">≡</span> 포트폴리오 설정</h2>
+        <label for="sample" class="label">예시 포트폴리오</label>
+        <select id="sample" disabled></select>
+        <div class="divider"></div>
+        <h3>자산 구성</h3>
+        <div class="asset-grid colheads" aria-hidden="true"><span>자산명</span><span>보유액 (원)</span><span>목표 (%)</span><span></span></div>
+        <div id="assets"></div>
+        <button type="button" id="add" class="add">＋ 자산 추가</button>
+        <div class="sumline">목표 비중 합계 <strong id="weightSum">—</strong></div>
+        <div class="divider"></div>
+        <label for="cash" class="label">추가 투자금</label>
+        <div class="unitinput"><input id="cash" inputmode="numeric" required autocomplete="off"><span>원</span></div>
+        <label for="fee" class="label">거래 수수료율 <small>매수·매도 동일</small></label>
+        <div class="unitinput"><input id="fee" type="number" min="0" max="5" step="0.001" required><span>%</span></div>
+        <button id="run" class="primary" disabled>배분 계산하기 <span aria-hidden="true">→</span></button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+      <div class="results" id="results" hidden>
+        <section class="hero">
+          <div class="modes" role="group" aria-label="분석 방식">
+            <button type="button" data-mode="buy" aria-pressed="true">추가금만 투자</button>
+            <button type="button" data-mode="full" aria-pressed="false">매도 허용</button>
+          </div>
+          <div class="hero-body">
+            <div><p class="hero-label">배분 후 예상 평가액</p><div class="hero-value"><b id="value">—</b><span>원</span></div>
+              <p class="hero-detail">거래 수수료 <strong id="cost">—</strong> 반영</p></div>
+            <div id="ring" class="ring" role="img"><div class="ring-core"><strong id="count"></strong><span>보유 자산</span></div></div>
+          </div>
+          <div class="hero-foot"><span><i></i> 목표 비중 이탈도</span><span id="drift"></span></div>
+        </section>
+        <section class="panel analysis">
+          <div class="section-head"><h2>자산별 비중 변화</h2><div class="legend"><span class="key-dot"></span>배분 후 <span class="key-tick"></span>목표</div></div>
+          <div id="bars"></div>
+        </section>
+        <section class="panel analysis">
+          <div class="section-head"><h2>거래 제안</h2><button type="button" class="download" id="download">↓ CSV 저장</button></div>
+          <div class="tablewrap"><table><thead><tr><th>자산</th><th>거래 구분</th><th>거래 금액</th><th>배분 후 보유액</th></tr></thead><tbody id="orders"></tbody></table></div>
+          <div class="note"><strong>매도 없이 목표에 도달하려면</strong><p id="threshold"></p></div>
+        </section>
+        <section class="panel analysis">
+          <div class="section-head"><h2>두 방식의 비용 비교</h2></div>
+          <div class="tablewrap"><table><thead><tr><th>배분 방식</th><th>총 거래 금액</th><th>수수료</th><th>목표 이탈도</th></tr></thead><tbody id="comparison"></tbody></table></div>
+        </section>
+      </div>
+    </div>
+    <footer><span>Weightfolio</span><span>금액 단위 KRW · 예시는 모의 데이터입니다.</span></footer>
+  </main>
+  <dialog id="guide"><div class="dialog-head"><h2>계산 가이드</h2><button id="closeGuide" type="button" aria-label="가이드 닫기">×</button></div>
+    <h3>추가금만 투자</h3><p>기존 자산을 유지하고 추가 투자금에서 수수료를 뺀 예산을 배분합니다. 배분 후 비중과 목표 비중 사이의 제곱오차 합이 가장 작아지는 조합을 구합니다.</p>
+    <h3>매도 허용</h3><p>과대 비중 자산의 매도를 허용해 수수료 차감 후 모든 자산의 비중을 목표에 맞춥니다. 매수액과 매도액 양쪽에 동일한 수수료율을 적용합니다.</p>
+    <h3>목표 비중 이탈도</h3><p>자산별 실제 비중과 목표 비중 간 절대 차이의 합을 2로 나눈 값입니다. 예를 들어 실제 70/30, 목표 60/40이면 이탈도는 10%p입니다. 기존 보유액이 0원이면 배분 전 비중은 정의되지 않습니다.</p>
+    <h3>데이터와 가정</h3><p>예시는 모의 데이터이며 계산에는 사용자가 입력한 원화 평가액을 사용합니다. 가격은 거래 중 일정하며 금액 단위 분할 매매를 가정합니다. 세금, 호가 차이, 정수 수량 제약은 제외합니다. 금액 표시는 원 단위 반올림으로 합계와 소액 차이가 날 수 있습니다.</p>
+  </dialog>
+</body></html>

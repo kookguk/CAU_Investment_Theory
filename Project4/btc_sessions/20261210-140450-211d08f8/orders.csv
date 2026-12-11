@@ -1,0 +1,2 @@
+account,time_utc,received_utc,sequence,signal_bar_utc,signal_sequence,side,reference_usd,fill_usd,qty_btc,commission_usd,slippage_usd,cash_usd,balance_btc,closed_pnl_usd
+buy_hold,2026-12-10 05:04:52.109958+00:00,2026-12-10 05:04:52.315360+00:00,141606142947,,,BUY,48754,48758.8754,0.20507035,0.9998999643884390,0.999799984390,0.0004561512215610,0.20507035,
